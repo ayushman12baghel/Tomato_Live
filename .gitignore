@@ -1,0 +1,22 @@
+# Local planning & decision logs (kept off GitHub)
+IMPLEMENTATION_PLAN.md
+AI_IMPLEMENTATION_AND_DECISIONS.md
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+target/
+*.jar
+*.war
+*.class
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
