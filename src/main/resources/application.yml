@@ -45,6 +45,12 @@ app:
     default-lng: ${DEFAULT_CITY_LNG:77.5946}
   rider:
     heartbeat-ttl-seconds: 60
+  dispatch:
+    enabled: ${DISPATCH_ENABLED:true}
+    offer-timeout-seconds: 30
+    retry-delay-seconds: 3
+    offer-cooldown-seconds: 120
+    reconciler-interval-ms: 30000
 
 logging:
   pattern:
