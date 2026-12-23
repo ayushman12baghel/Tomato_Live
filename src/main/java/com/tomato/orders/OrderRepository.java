@@ -176,6 +176,39 @@ public class OrderRepository {
                 .update();
     }
 
+    public Optional<UUID> findLatestOrderIdForCustomer(UUID customerId) {
+        return jdbcClient.sql("""
+                SELECT id FROM orders WHERE customer_id = :userId ORDER BY created_at DESC LIMIT 1
+                """)
+                .param("userId", customerId)
+                .query(UUID.class)
+                .optional();
+    }
+
+    public Optional<UUID> findLatestOrderIdForRestaurant(UUID restaurantId) {
+        return jdbcClient.sql("""
+                SELECT id FROM orders WHERE restaurant_id = :userId ORDER BY created_at DESC LIMIT 1
+                """)
+                .param("userId", restaurantId)
+                .query(UUID.class)
+                .optional();
+    }
+
+    public Optional<UUID> findLatestOrderIdForRider(UUID riderId) {
+        return jdbcClient.sql("""
+                SELECT id FROM orders WHERE assigned_rider_id = :userId ORDER BY updated_at DESC LIMIT 1
+                """)
+                .param("userId", riderId)
+                .query(UUID.class)
+                .optional();
+    }
+
+    public Optional<UUID> findLatestOrderIdAny() {
+        return jdbcClient.sql("SELECT id FROM orders ORDER BY created_at DESC LIMIT 1")
+                .query(UUID.class)
+                .optional();
+    }
+
     public record IdempotencyRecord(String requestHash, UUID orderId) {
     }
 
