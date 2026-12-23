@@ -47,7 +47,12 @@ import org.springframework.test.web.servlet.MockMvc;
         "app.payments.tolerance-seconds=300",
         "app.geo.default-lat=12.9716",
         "app.geo.default-lng=77.5946",
-        "app.rider.heartbeat-ttl-seconds=60"
+        "app.rider.heartbeat-ttl-seconds=60",
+        "app.dispatch.enabled=false",
+        "app.dispatch.offer-timeout-seconds=30",
+        "app.dispatch.retry-delay-seconds=3",
+        "app.dispatch.offer-cooldown-seconds=120",
+        "app.dispatch.reconciler-interval-ms=30000"
 })
 class PaymentWebhookControllerTest {
 
