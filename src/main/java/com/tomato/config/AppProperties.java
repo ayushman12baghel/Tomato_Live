@@ -8,7 +8,8 @@ public record AppProperties(
         Eval eval,
         Payments payments,
         Geo geo,
-        Rider rider
+        Rider rider,
+        Dispatch dispatch
 ) {
     public record Jwt(String secret, long expirationHours) {
     }
@@ -23,5 +24,14 @@ public record AppProperties(
     }
 
     public record Rider(long heartbeatTtlSeconds) {
+    }
+
+    public record Dispatch(
+            boolean enabled,
+            int offerTimeoutSeconds,
+            long retryDelaySeconds,
+            long offerCooldownSeconds,
+            long reconcilerIntervalMs
+    ) {
     }
 }
