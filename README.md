@@ -3,8 +3,8 @@
 Backend service for hyperlocal order dispatch and real-time rider tracking, built with **Java 21**, **Spring Boot 3.5**, **PostgreSQL 16**, and **Redis 7**.
 
 ## Status
-- **Implemented:** Project scaffold, Flyway schema (`V1__init.sql`), JWT auth & 4 roles, unified `ApiError` format, `/docs`, `/health`, flag-gated `POST /api/eval/actors`, orders with scoped `Idempotency-Key`, role-checked order state machine, and raw-body HMAC-SHA256 payment webhook verification.
-- **Upcoming:** Rider geo ingestion & async dispatch worker, SSE live tracking & ETA, grounded AI support, concurrency race tests & load simulator.
+- **Implemented:** Project scaffold, Flyway schema (`V1__init.sql`), JWT auth & 4 roles, unified `ApiError` format, `/docs`, `/health`, flag-gated `POST /api/eval/actors`, orders with scoped `Idempotency-Key`, role-checked state machine, raw-body HMAC-SHA256 payment webhook, Redis-only rider location ingestion (60s heartbeat), event-driven async dispatch worker (pending-slot reservation, expanding radius, 30s timeout rotation, DB reconciler), `GET /api/riders/:id/offers`, and atomic 3-`UPDATE` offer acceptance.
+- **Upcoming:** SSE live tracking & ETA, grounded AI support, concurrency race tests & load simulator.
 
 ## Prerequisites
 - Java 21+ (Maven wrapper `./mvnw` / `mvnw.cmd` is included)
