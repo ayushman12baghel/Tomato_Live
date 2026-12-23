@@ -3,8 +3,8 @@
 Backend service for hyperlocal order dispatch and real-time rider tracking, built with **Java 21**, **Spring Boot 3.5**, **PostgreSQL 16**, and **Redis 7**.
 
 ## Status
-- **Implemented:** Project scaffold, Flyway schema (`V1__init.sql`), JWT auth & 4 roles, unified `ApiError` format, `/docs`, `/health`, flag-gated `POST /api/eval/actors`, orders with scoped `Idempotency-Key`, role-checked state machine, raw-body HMAC-SHA256 payment webhook, Redis-only rider location ingestion (60s heartbeat), event-driven async dispatch worker (pending-slot reservation, expanding radius, 30s timeout rotation, DB reconciler), `GET /api/riders/:id/offers`, and atomic 3-`UPDATE` offer acceptance.
-- **Upcoming:** SSE live tracking & ETA, grounded AI support, concurrency race tests & load simulator.
+- **Implemented:** Project scaffold, Flyway schema (`V1__init.sql`), JWT auth & 4 roles, unified `ApiError` format, `/docs`, `/health`, flag-gated `POST /api/eval/actors`, orders with scoped `Idempotency-Key`, role-checked state machine, raw-body HMAC-SHA256 payment webhook, Redis-only rider location ingestion (60s heartbeat), event-driven async dispatch worker (pending-slot reservation, expanding radius, 30s timeout rotation, DB reconciler), `GET /api/riders/:id/offers`, atomic 3-`UPDATE` offer acceptance, SSE live tracking with Haversine ETA, and grounded AI support (`POST /api/support/ask`) with deterministic ops delay classification.
+- **Upcoming:** Real Postgres/Redis concurrency race tests, 300-order / 100-rider simulator script, optional bonuses, and cloud deployment.
 
 ## Prerequisites
 - Java 21+ (Maven wrapper `./mvnw` / `mvnw.cmd` is included)
