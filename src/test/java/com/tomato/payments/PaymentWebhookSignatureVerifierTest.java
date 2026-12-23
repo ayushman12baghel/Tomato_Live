@@ -22,7 +22,9 @@ class PaymentWebhookSignatureVerifierTest {
                 new AppProperties.Payments(secret, toleranceSeconds),
                 new AppProperties.Geo(12.9716, 77.5946),
                 new AppProperties.Rider(60),
-                new AppProperties.Dispatch(false, 30, 3, 120, 30000)
+                new AppProperties.Dispatch(false, 30, 3, 120, 30000),
+                new AppProperties.Tracking(false, 15),
+                new AppProperties.Llm("http://localhost:11434/v1", "ollama", "qwen2.5:3b", 20, 3)
         );
         return new PaymentWebhookSignatureVerifier(props);
     }
