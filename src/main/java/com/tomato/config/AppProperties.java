@@ -9,7 +9,9 @@ public record AppProperties(
         Payments payments,
         Geo geo,
         Rider rider,
-        Dispatch dispatch
+        Dispatch dispatch,
+        Tracking tracking,
+        Llm llm
 ) {
     public record Jwt(String secret, long expirationHours) {
     }
@@ -32,6 +34,18 @@ public record AppProperties(
             long retryDelaySeconds,
             long offerCooldownSeconds,
             long reconcilerIntervalMs
+    ) {
+    }
+
+    public record Tracking(boolean redisListenerEnabled, long keepaliveSeconds) {
+    }
+
+    public record Llm(
+            String baseUrl,
+            String apiKey,
+            String model,
+            int timeoutSeconds,
+            int maxToolRounds
     ) {
     }
 }
