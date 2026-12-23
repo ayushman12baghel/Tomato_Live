@@ -56,7 +56,14 @@ import org.springframework.test.web.servlet.MockMvc;
         "app.dispatch.offer-timeout-seconds=30",
         "app.dispatch.retry-delay-seconds=3",
         "app.dispatch.offer-cooldown-seconds=120",
-        "app.dispatch.reconciler-interval-ms=30000"
+        "app.dispatch.reconciler-interval-ms=30000",
+        "app.tracking.redis-listener-enabled=false",
+        "app.tracking.keepalive-seconds=15",
+        "app.llm.base-url=http://localhost:11434/v1",
+        "app.llm.api-key=ollama",
+        "app.llm.model=qwen2.5:3b",
+        "app.llm.timeout-seconds=20",
+        "app.llm.max-tool-rounds=3"
 })
 class RiderControllerTest {
 
