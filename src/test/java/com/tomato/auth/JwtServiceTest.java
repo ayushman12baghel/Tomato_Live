@@ -18,7 +18,8 @@ class JwtServiceTest {
                 new AppProperties.Eval(true),
                 new AppProperties.Payments("whsec_test", 300),
                 new AppProperties.Geo(12.9716, 77.5946),
-                new AppProperties.Rider(60)
+                new AppProperties.Rider(60),
+                new AppProperties.Dispatch(false, 30, 3, 120, 30000)
         );
         return new JwtService(props);
     }
