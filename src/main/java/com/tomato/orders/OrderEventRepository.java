@@ -2,6 +2,8 @@ package com.tomato.orders;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -30,6 +32,37 @@ public class OrderEventRepository {
                 .param("actorRole", actorRole)
                 .param("metadata", metadataJson)
                 .update();
+    }
+
+    public List<OrderEventRow> findByOrderId(UUID orderId) {
+        return jdbcClient.sql("""
+                SELECT id, order_id, event_type, actor_id, actor_role, metadata::text AS metadata_json, created_at
+                FROM order_events
+                WHERE order_id = :orderId
+                ORDER BY created_at ASC, id ASC
+                """)
+                .param("orderId", orderId)
+                .query((rs, rowNum) -> new OrderEventRow(
+                        rs.getLong("id"),
+                        rs.getObject("order_id", UUID.class),
+                        rs.getString("event_type"),
+                        rs.getObject("actor_id", UUID.class),
+                        rs.getString("actor_role"),
+                        rs.getString("metadata_json"),
+                        rs.getTimestamp("created_at").toInstant()
+                ))
+                .list();
+    }
+
+    public record OrderEventRow(
+            long id,
+            UUID orderId,
+            String eventType,
+            UUID actorId,
+            String actorRole,
+            String metadataJson,
+            Instant createdAt
+    ) {
     }
 
     private String toJson(Map<String, ?> metadata) {
