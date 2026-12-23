@@ -51,6 +51,20 @@ app:
     retry-delay-seconds: 3
     offer-cooldown-seconds: 120
     reconciler-interval-ms: 30000
+  tracking:
+    redis-listener-enabled: ${TRACKING_LISTENER_ENABLED:true}
+    keepalive-seconds: 15
+  llm:
+    # Local Ollama (default) and Gemini OpenAI-compatible endpoint share the exact same format.
+    # For Gemini prod deploy set:
+    #   LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+    #   LLM_MODEL=gemini-2.5-flash
+    #   LLM_API_KEY=<your-gemini-api-key>
+    base-url: ${LLM_BASE_URL:http://localhost:11434/v1}
+    api-key: ${LLM_API_KEY:ollama}
+    model: ${LLM_MODEL:qwen2.5:3b}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:20}
+    max-tool-rounds: 3
 
 logging:
   pattern:
